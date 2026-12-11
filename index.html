@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KOTERA 공식 안내</title>
     <style>
-        body { font-family: 'Apple SD Gothic Neo', sans-serif; background-color: #f4f7f9; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; margin: 0; padding: 20px 0; }
+        body { font-family: 'Apple SD Gothic Neo', sans-serif; background-color: #f4f7f9; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; margin: 0; padding: 20px 0 90px 0; }
         .container { text-align: center; background: white; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); width: 95%; max-width: 600px; overflow: hidden; margin-bottom: 50px; }
         .img-link { display: block; width: 100%; text-decoration: none; font-size: 0; }
         .full-img { width: 100%; height: auto; display: block; border: none; }
@@ -27,7 +27,11 @@
         .footer { background-color: #f9fafb; padding: 30px 20px; border-top: 1px solid #eee; color: #7f8c8d; font-size: 12px; line-height: 1.8; text-align: center; }
         .footer p { margin: 5px 0; word-break: keep-all; }
         .copyright { margin-top: 15px !important; color: #bdc3c7; font-weight: bold; }
-
+        #kotera-ai-launcher { position: fixed; right: 20px; bottom: 20px; z-index: 99998; background: #0A1F44; color: #ffffff; border: 1px solid rgba(255,255,255,0.25); border-radius: 9999px; padding: 12px 18px; font-family: 'Apple SD Gothic Neo', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: 0 8px 24px rgba(10,31,68,0.35); }
+        #kotera-ai-launcher:hover { background: #13326b; }
+        #kotera-ai-frame-wrap { position: fixed; right: 20px; bottom: 76px; width: 390px; max-width: calc(100vw - 24px); height: 600px; max-height: calc(100vh - 104px); z-index: 99999; display: none; border-radius: 14px; overflow: hidden; box-shadow: 0 16px 40px rgba(0,0,0,0.3); border: 1px solid #cbd5e1; background: #ffffff; }
+        #kotera-ai-frame-wrap.open { display: block; }
+        #kotera-ai-frame { width: 100%; height: 100%; border: 0; }
     </style>
 </head>
 <body>
@@ -59,5 +63,45 @@
         </footer>
     </div>
 
+    <button id="kotera-ai-launcher" type="button">💬 AI기업R&D지도사 도우미</button>
+
+    <div id="kotera-ai-frame-wrap" aria-hidden="true">
+        <iframe
+            id="kotera-ai-frame"
+            src="https://ai.kotera.or.kr/kotera-widget"
+            title="AI기업R&D지도사 도우미"
+            loading="lazy"
+        ></iframe>
+    </div>
+
+    <script>
+        (function () {
+            var btn = document.getElementById('kotera-ai-launcher');
+            var wrap = document.getElementById('kotera-ai-frame-wrap');
+            if (!btn || !wrap) return;
+
+            function setOpenState(open) {
+                if (open) {
+                    wrap.classList.add('open');
+                    wrap.setAttribute('aria-hidden', 'false');
+                    btn.textContent = '✕ 상담창 닫기';
+                } else {
+                    wrap.classList.remove('open');
+                    wrap.setAttribute('aria-hidden', 'true');
+                    btn.textContent = '💬 AI기업R&D지도사 도우미';
+                }
+            }
+
+            btn.addEventListener('click', function () {
+                setOpenState(!wrap.classList.contains('open'));
+            });
+
+            window.addEventListener('message', function (event) {
+                if (event && event.data && event.data.type === 'KOTERA_WIDGET_CLOSE') {
+                    setOpenState(false);
+                }
+            });
+        })();
+    </script>
 </body>
 </html>

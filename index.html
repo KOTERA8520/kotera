@@ -17,18 +17,21 @@
         h1 { color: #2c3e50; font-size: 18px; line-height: 1.6; margin-bottom: 25px; word-break: keep-all; }
         .btn { display: flex; align-items: center; justify-content: center; padding: 16px; margin: 12px 0; border: none; border-radius: 12px; color: white; text-decoration: none; font-weight: bold; transition: transform 0.2s; cursor: pointer; font-size: 16px; }
         .btn:hover { transform: scale(1.02); filter: brightness(1.1); }
-        .btn-notice { background-color: #f39c12; margin-bottom: 25px !important; box-shadow: 0 4px 15px rgba(243, 156, 18, 0.3); } 
+        .btn-notice { background-color: #f39c12; margin-bottom: 25px !important; box-shadow: 0 4px 15px rgba(243, 156, 18, 0.3); }
+        .btn-kakao { background-color: #fee500; color: #191919; box-shadow: 0 4px 15px rgba(254, 229, 0, 0.45); }
         .btn-cafe { background-color: #3498db; }
         .btn-youtube { background-color: #e74c3c; }
         .sub-btn-row { display: flex; gap: 12px; margin-top: 15px; justify-content: center; }
         .btn-sub { flex: 1; margin: 0 !important; padding: 14px 10px !important; font-size: 14px !important; }
-        .btn-gift { background-color: #00b8d4; } 
-        .btn-gw { background-color: #4a90e2; }   
+        .btn-gift { background-color: #00b8d4; }
+        .btn-gw { background-color: #4a90e2; }
         .icon { margin-right: 8px; font-size: 18px; }
         .divider { margin: 25px 0 20px 0; border-top: 1px solid #eee; }
         .footer { background-color: #f9fafb; padding: 30px 20px; border-top: 1px solid #eee; color: #7f8c8d; font-size: 12px; line-height: 1.8; text-align: center; }
         .footer p { margin: 5px 0; word-break: keep-all; }
         .copyright { margin-top: 15px !important; color: #bdc3c7; font-weight: bold; }
+        #kotera-kakao-floating { position: fixed; left: 20px; bottom: 20px; z-index: 99998; background: #fee500; color: #191919; border: 1px solid rgba(25,25,25,0.12); border-radius: 9999px; padding: 12px 16px; font-family: 'Apple SD Gothic Neo', sans-serif; font-size: 13px; font-weight: 700; text-decoration: none; box-shadow: 0 8px 24px rgba(0,0,0,0.18); }
+        #kotera-kakao-floating:hover { filter: brightness(0.97); }
         #kotera-ai-launcher { position: fixed; right: 20px; bottom: 20px; z-index: 99998; background: #0A1F44; color: #ffffff; border: 1px solid rgba(255,255,255,0.25); border-radius: 9999px; padding: 12px 18px; font-family: 'Apple SD Gothic Neo', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: 0 8px 24px rgba(10,31,68,0.35); }
         #kotera-ai-launcher:hover { background: #13326b; }
         #kotera-ai-frame-wrap { position: fixed; right: 20px; bottom: 76px; width: 390px; max-width: calc(100vw - 24px); height: 600px; max-height: calc(100vh - 104px); z-index: 99999; display: none; border-radius: 14px; overflow: hidden; box-shadow: 0 16px 40px rgba(0,0,0,0.3); border: 1px solid #cbd5e1; background: #ffffff; }
@@ -38,24 +41,26 @@
 </head>
 <body>
     <div class="container">
-        <a href="https://kotera8520.github.io/kotera" class="img-link"><img src="logo.jpg" class="full-img"></a>
-        <a href="https://kotera8520.github.io/kotera" class="img-link"><img src="men.gif" class="full-img"></a>
-        <a href="https://cafe.daum.net/policyfund" class="img-link"><img src="jsm.jpg" class="full-img"></a>
+        <a href="https://kotera8520.github.io/kotera" class="img-link"><img src="logo.jpg" class="full-img" alt="KOTERA 로고"></a>
+        <a href="https://kotera8520.github.io/kotera" class="img-link"><img src="men.gif" class="full-img" alt="KOTERA 안내"></a>
+        <a href="https://cafe.daum.net/policyfund" class="img-link"><img src="jsm.jpg" class="full-img" alt="정책자금 안내"></a>
         <div class="content-box">
             <h1>사단법인 한국기술개발협회에 오신 것을 환영합니다.</h1>
-            <a href="https://cafe.daum.net/policyfund/HhFz" class="btn btn-notice" target="_blank"><span class="icon">📢</span>실시간 주요 공지사항 확인</a>
-            <a href="https://cafe.daum.net/policyfund" class="btn btn-cafe" target="_blank"><span class="icon">🏠</span>◈정실미◈ 다음카페 바로가기</a>
-            <a href="https://www.youtube.com/@kotera8520" class="btn btn-youtube" target="_blank"><span class="icon">📺</span>KOTERA TV</a>
-            <a href="https://cafe.daum.net/policyfund/HhFz/801" class="project-banner" target="_blank"><img src="edu.jpg" class="full-img"></a>
-            <a href="https://cafe.daum.net/policyfund/HhFz/804" class="project-banner" target="_blank"><img src="7.png" class="full-img"></a>
-            <a href="https://cafe.daum.net/policyfund/7GAA/968" class="project-banner" target="_blank"><img src="help.gif" class="full-img"></a>
-            <a href="https://cafe.daum.net/policyfund/HhFz/791" class="project-banner" target="_blank"><img src="onestop.gif" class="full-img"></a>
-            <a href="https://cafe.daum.net/policyfund/7GAA/913" class="project-banner" target="_blank"><img src="rnd.jpg" class="full-img"></a>
-            <a href="https://goo.gl/forms/6U4SgcwlXWb836Qr2" class="project-banner" target="_blank"><img src="call.gif" class="full-img"></a>
+            <a href="https://cafe.daum.net/policyfund/HhFz" class="btn btn-notice" target="_blank" rel="noopener noreferrer"><span class="icon">📢</span>실시간 주요 공지사항 확인</a>
+            <a href="https://pf.kakao.com/_xaZAwd/chat" class="btn btn-kakao" target="_blank" rel="noopener noreferrer"><span class="icon">💬</span>카카오톡 1:1 채팅 상담 바로가기</a>
+            <a href="https://cafe.daum.net/policyfund" class="btn btn-cafe" target="_blank" rel="noopener noreferrer"><span class="icon">🏠</span>◈정실미◈ 다음카페 바로가기</a>
+            <a href="https://www.youtube.com/@kotera8520" class="btn btn-youtube" target="_blank" rel="noopener noreferrer"><span class="icon">📺</span>KOTERA TV</a>
+            <a href="https://pf.kakao.com/_xaZAwd/chat" class="project-banner" target="_blank" rel="noopener noreferrer"><img src="kakao-banner.jpg" class="full-img" alt="카카오톡 1:1 채팅 상담 배너"></a>
+            <a href="https://cafe.daum.net/policyfund/HhFz/801" class="project-banner" target="_blank" rel="noopener noreferrer"><img src="edu.jpg" class="full-img" alt="교육 안내"></a>
+            <a href="https://cafe.daum.net/policyfund/HhFz/804" class="project-banner" target="_blank" rel="noopener noreferrer"><img src="7.png" class="full-img" alt="지원사업 안내"></a>
+            <a href="https://cafe.daum.net/policyfund/7GAA/968" class="project-banner" target="_blank" rel="noopener noreferrer"><img src="help.gif" class="full-img" alt="도움말"></a>
+            <a href="https://cafe.daum.net/policyfund/HhFz/791" class="project-banner" target="_blank" rel="noopener noreferrer"><img src="onestop.gif" class="full-img" alt="원스톱 안내"></a>
+            <a href="https://cafe.daum.net/policyfund/7GAA/913" class="project-banner" target="_blank" rel="noopener noreferrer"><img src="rnd.jpg" class="full-img" alt="R&D 안내"></a>
+            <a href="https://goo.gl/forms/6U4SgcwlXWb836Qr2" class="project-banner" target="_blank" rel="noopener noreferrer"><img src="call.gif" class="full-img" alt="상담 신청"></a>
             <div class="divider"></div>
             <div class="sub-btn-row">
-                <a href="https://forms.gle/avJuU74KKV9HkQTx8" class="btn btn-sub btn-gift" target="_blank"><span class="icon">🎫</span>컨설팅 상품권 등록</a>
-                <a href="http://gw.kotera.or.kr" class="btn btn-sub btn-gw" target="_blank"><span class="icon">🏢</span>그룹웨어 입장</a>
+                <a href="https://forms.gle/avJuU74KKV9HkQTx8" class="btn btn-sub btn-gift" target="_blank" rel="noopener noreferrer"><span class="icon">🎫</span>컨설팅 상품권 등록</a>
+                <a href="http://gw.kotera.or.kr" class="btn btn-sub btn-gw" target="_blank" rel="noopener noreferrer"><span class="icon">🏢</span>그룹웨어 입장</a>
             </div>
         </div>
         <footer class="footer">
@@ -65,6 +70,7 @@
         </footer>
     </div>
 
+    <a id="kotera-kakao-floating" href="https://pf.kakao.com/_xaZAwd/chat" target="_blank" rel="noopener noreferrer">💬 카톡 1:1 상담</a>
     <button id="kotera-ai-launcher" type="button">💬 AI기업R&D지도사 도우미</button>
 
     <div id="kotera-ai-frame-wrap" aria-hidden="true">
